@@ -198,6 +198,10 @@ Future<Map<String, dynamic>> getDefaultPreferences() async {
     "showMethodAdded": false,
     "showBackupLimit": false,
     "outlinedIcons": false,
+    // AI spending summaries feature
+    "aiSummariesEnabled": true,
+    "aiApiKey": "",
+    "aiModel": "claude-opus-4-8",
     "premiumPopupAddTransactionCount": -5,
     "premiumPopupAddTransactionLastShown": DateTime.now().toString(),
     "premiumPopupFreeSeen": false,

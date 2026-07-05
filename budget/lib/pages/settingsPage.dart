@@ -23,6 +23,7 @@ import 'package:budget/widgets/importCSV.dart';
 import 'package:budget/widgets/exportCSV.dart';
 import 'package:budget/pages/autoTransactionsPageEmail.dart';
 import 'package:budget/pages/activityPage.dart';
+import 'package:budget/pages/aiSummaryPage.dart';
 import 'package:budget/pages/editAssociatedTitlesPage.dart';
 import 'package:budget/pages/editBudgetPage.dart';
 import 'package:budget/pages/editCategoriesPage.dart';
@@ -568,6 +569,30 @@ class SettingsPageContent extends StatelessWidget {
         //   title: "Auto Transactions",
         //   icon: appStateSettings["outlinedIcons"] ? Icons.auto_fix_high_outlined : Icons.auto_fix_high_rounded,
         // ),
+
+        SettingsContainerOpenPage(
+          openPage: AISummaryPage(),
+          title: "ai-summary".tr(),
+          description: appStateSettings["showExtraInfoText"] == false
+              ? null
+              : "ai-summary-description".tr(),
+          icon: appStateSettings["outlinedIcons"]
+              ? Icons.auto_awesome_outlined
+              : Icons.auto_awesome_rounded,
+        ),
+
+        SettingsContainerSwitch(
+          title: "ai-summary-show-button".tr(),
+          description: "ai-summary-show-button-description".tr(),
+          onSwitched: (value) {
+            updateSettings("aiSummariesEnabled", value,
+                updateGlobalState: true);
+          },
+          initialValue: appStateSettings["aiSummariesEnabled"],
+          icon: appStateSettings["outlinedIcons"]
+              ? Icons.auto_awesome_outlined
+              : Icons.auto_awesome_rounded,
+        ),
 
         appStateSettings["emailScanning"]
             ? SettingsContainerOpenPage(
