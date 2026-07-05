@@ -11,6 +11,7 @@ import 'package:budget/pages/addCategoryPage.dart';
 import 'package:budget/pages/addObjectivePage.dart';
 import 'package:budget/pages/addTransactionPage.dart';
 import 'package:budget/pages/addWalletPage.dart';
+import 'package:budget/pages/aiSummaryPage.dart';
 import 'package:budget/pages/autoTransactionsPageEmail.dart';
 import 'package:budget/pages/budgetsListPage.dart';
 import 'package:budget/pages/editAssociatedTitlesPage.dart';
@@ -515,15 +516,40 @@ class PageNavigationFrameworkState extends State<PageNavigationFramework> {
             bottom: getHeightNavigationSidebar(context) + 15,
             end: 15,
           ),
-          child: AnimateFAB(
-            key: ValueKey(1),
-            fab: AddFAB(
-              tooltip: "add-transaction".tr(),
-              openPage: AddTransactionPage(
-                routesToPopAfterDelete: RoutesToPopAfterDelete.None,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              // AI summary shortcut, stacked above the add-transaction button.
+              // Only occupies space when the feature is enabled so disabling it
+              // leaves the add button in its original position.
+              if (appStateSettings["aiSummariesEnabled"] == true) ...[
+                AnimateFAB(
+                  key: ValueKey(2),
+                  fab: FAB(
+                    tooltip: "ai-summary".tr(),
+                    iconData: appStateSettings["outlinedIcons"]
+                        ? Icons.auto_awesome_outlined
+                        : Icons.auto_awesome_rounded,
+                    openPage: AISummaryPage(),
+                    fabSize: getIsFullScreen(context) == false ? 48 : 56,
+                    borderRadius: getIsFullScreen(context) == false ? 15 : 18,
+                  ),
+                  condition: [0, 1, 2, 14].contains(currentPage),
+                ),
+                SizedBox(height: 12),
+              ],
+              AnimateFAB(
+                key: ValueKey(1),
+                fab: AddFAB(
+                  tooltip: "add-transaction".tr(),
+                  openPage: AddTransactionPage(
+                    routesToPopAfterDelete: RoutesToPopAfterDelete.None,
+                  ),
+                ),
+                condition: [0, 1, 2, 14].contains(currentPage),
               ),
-            ),
-            condition: [0, 1, 2, 14].contains(currentPage),
+            ],
           ),
         ),
       ),
